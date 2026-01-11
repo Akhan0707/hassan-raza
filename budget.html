@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Budget Planner | ExpeditionEra</title>
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .calculator-container {
+            padding: 40px 20px;
+        }
+        .calculator-box {
+            background: #1a2c3f;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+        .form-group {
+            margin-bottom: 25px;
+        }
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        .form-input {
+            width: 100%;
+            padding: 12px;
+            background: #0a1929;
+            border: 1px solid #2a3c4f;
+            border-radius: 5px;
+            color: white;
+            font-size: 16px;
+        }
+        .form-select {
+            width: 100%;
+            padding: 12px;
+            background: #0a1929;
+            border: 1px solid #2a3c4f;
+            border-radius: 5px;
+            color: white;
+            font-size: 16px;
+        }
+        .calculate-btn {
+            background: linear-gradient(135deg, #4a6fa5, #166088);
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 5px;
+            font-size: 18px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 20px;
+        }
+        .result-box {
+            background: #223344;
+            padding: 30px;
+            border-radius: 10px;
+            margin-top: 30px;
+            border-left: 5px solid #4a6fa5;
+        }
+        .total-cost {
+            font-size: 2rem;
+            color: #ff6b6b;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+        .cost-breakdown {
+            margin-top: 20px;
+        }
+        .cost-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #2a3c4f;
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-compass"></i>
+                <span>ExpeditionEra</span>
+            </div>
+            <nav class="main-nav">
+                <button class="menu-toggle" aria-label="Menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <ul class="nav-list">
+                    <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="services.html"><i class="fas fa-map-marked-alt"></i> Services</a></li>
+                    <li><a href="budget.html" class="active"><i class="fas fa-calculator"></i> Budget Planner</a></li>
+                    <li><a href="consultation.html"><i class="fas fa-calendar-check"></i> Consultation</a></li>
+                    <li><a href="about.html"><i class="fas fa-info-circle"></i> About</a></li>
+                    <li><a href="contact.html"><i class="fas fa-phone"></i> Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="calculator-container container">
+        <h1 class="page-title">Travel Budget Planner</h1>
+        
+        <div class="calculator-box">
+            <h2>Estimate Your Trip Cost</h2>
+            <form id="budgetForm">
+                <div class="form-group">
+                    <label class="form-label">
+                        <i class="fas fa-map-marker-alt"></i> Destination:
+                    </label>
+                    <input type="text" id="destination" class="form-input" 
+                           placeholder="Enter destination (e.g., Bali, Paris, Tokyo)" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">
+                        <i class="fas fa-users"></i> Number of Travelers:
+                    </label>
+                    <input type="number" id="travelers" class="form-input" 
+                           min="1" max="20" value="2" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">
+                        <i class="fas fa-calendar-alt"></i> Trip Duration (Days):
+                    </label>
+                    <input type="number" id="days" class="form-input" 
+                           min="1" max="60" value="7" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">
+                        <i class="fas fa-star"></i> Travel Style:
+                    </label>
+                    <select id="style" class="form-select" required>
+                        <option value="budget">Budget - Basic accommodations</option>
+                        <option value="standard" selected>Standard - Comfortable hotels</option>
+                        <option value="luxury">Luxury - Premium resorts</option>
+                    </select>
+                </div>
+                
+                <button type="button" id="calculateBtn" class="calculate-btn">
+                    <i class="fas fa-calculator"></i> Calculate Estimated Cost
+                </button>
+            </form>
+        </div>
+        
+        <div class="result-box" id="resultSection">
+            <h2>Estimated Cost Breakdown</h2>
+            <div id="resultsPlaceholder">
+                <p>Enter your travel details above and click "Calculate" to see your estimated costs.</p>
+            </div>
+            <div id="resultsContent" style="display: none;">
+                <h3 id="tripSummary">Trip Summary</h3>
+                <div class="total-cost" id="totalCost">$0</div>
+                
+                <div class="cost-breakdown">
+                    <h4>Cost Breakdown:</h4>
+                    <div class="cost-item">
+                        <span>Accommodation:</span>
+                        <span id="accommodationCost">$0</span>
+                    </div>
+                    <div class="cost-item">
+                        <span>Daily Expenses:</span>
+                        <span id="dailyCost">$0</span>
+                    </div>
+                    <div class="cost-item">
+                        <span>Activities:</span>
+                        <span id="activitiesCost">$0</span>
+                    </div>
+                    <div class="cost-item" style="font-weight: bold; border-top: 2px solid #4a6fa5; padding-top: 15px;">
+                        <span>Total Estimated Cost:</span>
+                        <span id="finalTotal">$0</span>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 20px; padding: 15px; background: #1a2c3f; border-radius: 5px;">
+                    <p><i class="fas fa-info-circle"></i> <strong>Note:</strong> This is an estimate. Actual costs may vary based on season, availability, and specific requirements.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>&copy; 2026 ExpeditionEra Travel Solutions. ICT502 Assessment Project.</p>
+        </div>
+    </footer>
+
+    <script src="assets/js/calculator.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

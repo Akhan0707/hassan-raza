@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | ExpeditionEra</title>
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .about-container {
+            padding: 40px 20px;
+        }
+        .about-section {
+            margin-bottom: 40px;
+        }
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+        .team-card {
+            background: #1a2c3f;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        .team-icon {
+            font-size: 3rem;
+            color: #4a6fa5;
+            margin-bottom: 15px;
+        }
+        .mission-statement {
+            background: linear-gradient(135deg, #1a2c3f, #223344);
+            padding: 30px;
+            border-radius: 10px;
+            margin: 30px 0;
+            border-left: 5px solid #4a6fa5;
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-compass"></i>
+                <span>ExpeditionEra</span>
+            </div>
+            <nav class="main-nav">
+                <button class="menu-toggle" aria-label="Menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <ul class="nav-list">
+                    <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="services.html"><i class="fas fa-map-marked-alt"></i> Services</a></li>
+                    <li><a href="budget.html"><i class="fas fa-calculator"></i> Budget Planner</a></li>
+                    <li><a href="consultation.html"><i class="fas fa-calendar-check"></i> Consultation</a></li>
+                    <li><a href="about.html" class="active"><i class="fas fa-info-circle"></i> About</a></li>
+                    <li><a href="contact.html"><i class="fas fa-phone"></i> Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="about-container container">
+        <h1 class="page-title">About ExpeditionEra</h1>
+        
+        <div class="about-section">
+            <h2>Our Story</h2>
+            <p>Founded in 2018, ExpeditionEra began with a vision to transform how people experience travel. Our founders, passionate travelers themselves, recognized the need for personalized, stress-free travel planning that goes beyond standard packages.</p>
+            <p>What started as a small team of travel enthusiasts has grown into a respected travel solutions provider, helping thousands of clients discover the world while enjoying peace of mind and exceptional service.</p>
+        </div>
+        
+        <div class="mission-statement">
+            <h2><i class="fas fa-bullseye"></i> Our Mission</h2>
+            <p>To create extraordinary travel experiences through personalized planning, expert guidance, and unwavering commitment to customer satisfaction. We believe every journey should be as unique as the traveler.</p>
+        </div>
+        
+        <div class="about-section">
+            <h2>Our Values</h2>
+            <div class="team-grid">
+                <div class="team-card">
+                    <div class="team-icon">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <h3>Integrity</h3>
+                    <p>Transparent pricing and honest recommendations</p>
+                </div>
+                <div class="team-card">
+                    <div class="team-icon">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <h3>Innovation</h3>
+                    <p>Creative solutions and modern travel technology</p>
+                </div>
+                <div class="team-card">
+                    <div class="team-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3>Passion</h3>
+                    <p>Genuine love for travel and exploration</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="about-section">
+            <h2>Meet Our Team</h2>
+            <div class="team-grid">
+                <div class="team-card">
+                    <div class="team-icon">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <h3>Travel Consultants</h3>
+                    <p>Certified experts with extensive destination knowledge</p>
+                </div>
+                <div class="team-card">
+                    <div class="team-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3>Customer Support</h3>
+                    <p>24/7 assistance for peace of mind during your travels</p>
+                </div>
+                <div class="team-card">
+                    <div class="team-icon">
+                        <i class="fas fa-map"></i>
+                    </div>
+                    <h3>Local Guides</h3>
+                    <p>Network of trusted guides across 50+ countries</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>&copy; 2026 ExpeditionEra Travel Solutions. ICT502 Assessment Project.</p>
+        </div>
+    </footer>
+
+    <script src="assets/js/main.js"></script>
+</body>
+</html>
